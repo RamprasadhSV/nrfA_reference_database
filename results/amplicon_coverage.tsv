@@ -1,0 +1,22 @@
+group	references	strict_match	strict_pct	relaxed_match	relaxed_pct
+All	1150	692	60.2	933	81.1
+clade: NrfA	837	443	52.9	650	77.7
+clade: NrfA-CXXCH	313	249	79.6	283	90.4
+phylum: Bacteroidota	287	238	82.9	285	99.3
+phylum: Desulfobacterota	100	48	48.0	62	62.0
+phylum: Proteobacteria	94	57	60.6	64	68.1
+phylum: Actinobacteriota	79	34	43.0	63	79.7
+phylum: Firmicutes_A	74	19	25.7	71	95.9
+phylum: Chloroflexota	61	30	49.2	30	49.2
+phylum: Campylobacterota	51	22	43.1	24	47.1
+phylum: Acidobacteriota	51	45	88.2	49	96.1
+phylum: Firmicutes_B	43	22	51.2	26	60.5
+phylum: Myxococcota	41	37	90.2	41	100.0
+phylum: Firmicutes	41	18	43.9	40	97.6
+phylum: Planctomycetota	31	16	51.6	31	100.0
+phylum: Desulfobacterota_F	28	6	21.4	7	25.0
+phylum: Firmicutes_C	22	2	9.1	22	100.0
+phylum: Verrucomicrobiota	15	13	86.7	15	100.0
+phylum: Nitrospirota	15	3	20.0	3	20.0
+phylum: Spirochaetota	12	3	25.0	6	50.0
+phylum: Armatimonadota	11	8	72.7	9	81.8

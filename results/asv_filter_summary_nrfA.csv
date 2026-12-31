@@ -1,0 +1,4 @@
+"check","ASVs","percent_reads"
+"ASVs after chimera removal",16886,100
+"length fits reading frame",16551,99.5
+"no stop codon (kept)",16499,99.4

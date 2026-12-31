@@ -1,0 +1,4 @@
+sample	reads	read_length	primer_F_start	primer_F_pct	primer_R_start	primer_R_pct	insert_lengths	main_insert_nt
+L21_D_B1_nrfA	9396	251	4	97.0	4	95.9	196 nt: 69 %; 211 nt: 21 %; 208 nt: 2 %; 195 nt: 1 %	196
+R21_D_B1_nrfA	72584	251	4	97.0	4	96.1	208 nt: 54 %; 196 nt: 25 %; 211 nt: 9 %; 207 nt: 1 %	208
+S21_D_B4_nrfA	42371	251	4	96.9	4	96.5	196 nt: 71 %; 211 nt: 19 %; 208 nt: 2 %; 195 nt: 1 %	196

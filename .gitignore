@@ -1,0 +1,25 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Downloaded source files and the built database stay local:
+# rebuilt by scripts 01, 04, 05 and 09 (see README)
+source/
+database/
+
+# Personal notes and guides: never committed
+notes/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Reads and intermediate files stay local (several GB)
+data/raw/
+data/trimmed/
+data/filtered/
+data/processed/
+
+# Release files are uploaded to a GitHub release, not committed
+release/

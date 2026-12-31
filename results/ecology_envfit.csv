@@ -1,0 +1,16 @@
+"site","variable","r2","p"
+"Röbäcksdalen","C_NO3",0.208,0.005
+"Röbäcksdalen","NO3_mg_kg",0.162,0.019
+"Röbäcksdalen","NH4_mg_kg",0.156,0.028
+"Röbäcksdalen","pH",0.312,0.002
+"Röbäcksdalen","tot_C_perc",0.415,0.001
+"Säby","C_NO3",0.444,0.001
+"Säby","NO3_mg_kg",0.286,0.002
+"Säby","NH4_mg_kg",0.076,0.184
+"Säby","pH",0.021,0.619
+"Säby","tot_C_perc",0.269,0.002
+"Lönnstorp","C_NO3",0.378,0.001
+"Lönnstorp","NO3_mg_kg",0.154,0.026
+"Lönnstorp","NH4_mg_kg",0.374,0.001
+"Lönnstorp","pH",0.12,0.052
+"Lönnstorp","tot_C_perc",0.498,0.001
