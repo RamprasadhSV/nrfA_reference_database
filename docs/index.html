@@ -4,183 +4,228 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nrfA reference database</title>
-<meta name="claude:search" content="A landing page for a small reference database of 1,150 curated NrfA proteins with GTDB taxonomy. Visitors search and filter the proteins by phylum, class, clade and primer region, open a protein to copy its sequence, see validation results and download the files. It looks like a lab poster with a deep blue header band and white panels, similar to a gene database portal.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<meta name="description" content="1,150 curated NrfA proteins with GTDB taxonomy. Paste an nrfA sequence to find its closest matches.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#070f26);--panel:light-dark(#ffffff,#0e1a3a);--ink:light-dark(#101828,#e8ecf5);--mute:light-dark(#525d73,#a5b0c8);--line:light-dark(#dde2ec,#22305a);--band:#0b1f4b;--acc:light-dark(#c70d52,#ff4d8d);--c1:light-dark(#2f5bd3,#7ea2ff);--c2:light-dark(#e0115f,#ff6fa3);--soft:light-dark(#e9eef8,#16244a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(34px,5vw,50px);font-weight:700}
-h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:6px}
-h3{font-size:17px;font-weight:700}
-a{color:var(--c1)}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{background:var(--band);color:#fff}
-nav{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;padding:14px 0;border-bottom:1px solid #ffffff22;font-weight:500}
-nav b{font-family:"Red Hat Display";font-size:18px;margin-inline-end:auto}
-nav a{color:#dfe6ff;text-decoration:none;padding:8px 0}
-nav a:hover{color:#fff;text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;padding:38px 0 44px;align-items:start}
-.hero p{color:#cfd8f2;max-width:60ch;font-size:17px}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
-.figs div{border-top:2px solid #ffffff40;padding-top:8px}
-.figs strong{display:block;font:700 30px/1.1 "Red Hat Display"}
-.figs span{font-size:13px;color:#b9c4e4}
-.figs .hi{border-color:#ff4d8d}
-.chart{background:#ffffff0d;border:1px solid #ffffff22;border-radius:10px;padding:18px}
-.chart h3{color:#fff;margin-bottom:4px}
-.chart .note{font-size:13px;color:#b9c4e4;margin:0 0 12px}
-.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px;margin:5px 0}
-.bar .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e4e9f8}
-.bar .num{text-align:end;color:#e4e9f8;font-variant-numeric:tabular-nums}
-.track{display:flex;height:14px;border-radius:3px;overflow:hidden;background:#ffffff12}
-.track i{display:block;height:100%}
-.k1{background:#7ea2ff}.k2{background:#ff4d8d}
-.key{display:flex;gap:16px;font-size:13px;color:#e4e9f8;margin-top:10px;flex-wrap:wrap}
-.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
-.key .a::before{background:#7ea2ff}.key .b::before{background:#ff4d8d}
-section{padding:46px 0;border-bottom:1px solid var(--line)}
-section .lead{color:var(--mute);max-width:70ch;margin:0 0 20px}
-.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
-input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px}
-button{cursor:pointer;font-weight:500}
-input:focus-visible,select:focus-visible,button:focus-visible,tr:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-.btn{background:var(--band);color:#fff;border-color:var(--band)}
-.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:500}
-tbody tr{cursor:pointer}
-tbody tr:hover,tbody tr.on{background:var(--soft)}
-td.n{font-variant-numeric:tabular-nums;text-align:end}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft)}
-.tag.x{color:var(--acc);font-weight:700}
-.pager{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--mute);flex-wrap:wrap}
-.pager div{display:flex;gap:8px}
-#detail dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;font-size:14px;margin:12px 0}
-#detail dt{color:var(--mute)}#detail dd{margin:0}
-#seq{font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--soft);padding:10px;border-radius:6px;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:8px 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#copied{font-size:13px;color:var(--mute)}
-.lbar{display:grid;grid-template-columns:10em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.lbar .t{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
-.lbar .t i{display:block;height:100%;background:var(--c1)}
-.lbar .t i.hit{background:var(--acc)}
-.lbar .v{text-align:end;font-variant-numeric:tabular-nums}
-.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
-.rules div{border-top:3px solid var(--c1);padding-top:8px}
-.rules div.hi{border-color:var(--acc)}
-.rules strong{display:block;font:700 30px/1.1 "Red Hat Display"}
-.rules span{font-size:14px;color:var(--mute)}
-.small{font-size:13px;color:var(--mute)}
-footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
-@media(max-width:900px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.groups{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools .q{grid-column:1/-1}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){table{font-size:13px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #171a18);
+  --ink: light-dark(#1c1c1c, #e6e6e2);
+  --mute: light-dark(#5a5a5a, #a9aca6);
+  --line: light-dark(#c9c9c4, #434843);
+  --band: light-dark(#dfe8d8, #263026);
+  --bar: light-dark(#5b8049, #86ad72);
+  --bar2: light-dark(#b9631f, #e0935a);
+  --link: light-dark(#0b57a4, #8dbcf0);
+  --field: light-dark(#ffffff, #101311);
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 16px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Arial, Helvetica, sans-serif; overflow-x: clip }
+a { color: var(--link) }
+h1 { font-size: 32px; line-height: 1.15; margin: 0 }
+h2 { font-size: 22px; line-height: 1.25; margin: 44px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--line) }
+h3 { font-size: 16px; margin: 0 0 6px }
+p { margin: 0 0 12px; max-width: 78ch }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px }
+
+header { background: var(--band); padding: 20px 0 14px; border-bottom: 1px solid var(--line) }
+header p { margin: 4px 0 12px }
+nav { display: flex; flex-wrap: wrap; gap: 0 20px }
+nav a { padding: 6px 0 }
+
+.intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 34px; padding-top: 24px }
+figure { margin: 0 }
+figcaption { font-size: 14px; color: var(--mute); margin-top: 10px }
+.gene { position: relative; height: 26px; border: 1px solid var(--ink); margin-top: 26px }
+.gene i { position: absolute; left: 48.8%; width: 16.2%; top: 0; bottom: 0; background: var(--bar) }
+.gene b { position: absolute; top: -23px; font-weight: 400; font-size: 14px }
+.fan { display: block; width: 100%; height: 34px }
+.fan polygon { fill: var(--band) }
+.zoom { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) 5.8em; text-align: center; font-size: 14px; border: 1px solid var(--ink) }
+.zoom span { padding: 7px 2px }
+.zoom .site { background: var(--bar2); color: light-dark(#fff, #171a18); font-family: Consolas, Menlo, monospace }
+.zoom .mid { background: var(--bar); color: light-dark(#fff, #171a18) }
+.zlab { display: flex; justify-content: space-between; font-size: 14px; margin-top: 3px }
+
+label { font-size: 14px; display: block }
+input, select, textarea, button { font: inherit; font-size: 16px; color: var(--ink); background: var(--field); border: 1px solid light-dark(#8a8a85, #6d736c); border-radius: 2px }
+input, select { width: 100%; height: 40px; padding: 4px 8px; margin-top: 3px }
+textarea { width: 100%; min-height: 150px; padding: 8px; margin-top: 3px; font-family: Consolas, Menlo, monospace; resize: vertical; display: block }
+button { min-height: 40px; padding: 4px 16px; cursor: pointer; background: light-dark(#f0f0ec, #2b302b) }
+button.main { background: light-dark(#3f6130, #86ad72); border-color: light-dark(#3f6130, #86ad72); color: light-dark(#fff, #171a18); font-weight: 700 }
+button:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 }
+.note { font-size: 14px; color: var(--mute) }
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin: 8px 0 }
+th { text-align: left; border-bottom: 1px solid var(--ink); padding: 5px 8px; vertical-align: bottom }
+td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top }
+tr:last-child td { border-bottom: 0 }
+.n { text-align: right; font-variant-numeric: tabular-nums }
+tr[data-i], tr[data-id] { cursor: pointer }
+tr[data-i]:hover, tr[data-id]:hover, tr.on { background: var(--band) }
+.scroll { overflow-x: auto }
+.pbar { display: inline-block; vertical-align: -1px; height: 11px; background: var(--bar) }
+.pbar.low { background: var(--bar2) }
+button.plain { all: unset; cursor: pointer; color: var(--link); text-decoration: underline }
+button.plain:focus-visible { outline: 2px solid var(--link) }
+
+.result { border-left: 1px solid var(--line); padding-left: 16px; margin: 22px 0 }
+.result summary { cursor: pointer; font-weight: 700; padding: 6px 0; overflow-wrap: anywhere }
+.verdict { font-size: 20px; font-weight: 700; margin: 4px 0 6px; overflow-wrap: anywhere }
+.tools { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 14px }
+.browse { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 28px; align-items: start }
+#detail { border: 1px solid var(--line); padding: 14px }
+#detail dl { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 3px 8px; font-size: 15px; margin: 10px 0 }
+dt { color: var(--mute) } dd { margin: 0 }
+#seq { font: 13px/1.5 Consolas, Menlo, monospace; border: 1px solid var(--line); padding: 8px; max-height: 200px; overflow: auto; word-break: break-all }
+.cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 34px }
+ul { padding-left: 20px; margin: 0 } li { margin-bottom: 7px }
+footer { margin-top: 50px; padding: 16px 0 34px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute) }
+
+@media (max-width: 820px) {
+  .intro, .browse, .cols { grid-template-columns: minmax(0, 1fr) }
+  .tools { grid-template-columns: 1fr 1fr } .tools .q { grid-column: 1 / -1 }
+}
+@media (max-width: 600px) {
+  table { font-size: 13px } th, td { padding: 5px 4px } td { overflow-wrap: anywhere }
+  .opt { display: none }
+}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <nav><b>nrfA reference database</b><a href="#browse">Browse</a><a href="#primers">Primer coverage</a><a href="#validation">Validation</a><a href="#download">Download</a><a href="#cite">Cite</a></nav>
-    <div class="hero">
-      <div>
-        <h1>Curated NrfA proteins with taxonomy, ready to name nrfA amplicons</h1>
-        <p>NrfA is the enzyme that reduces nitrite to ammonium (DNRA), a process that keeps nitrogen in soil. This is a small reference database built from the curated NrfA set of Saghaï et al. (2023). It adds the region amplified by the nrfAF2awMOD / nrfAR1MOD primers and identity thresholds tested before use.</p>
-        <div class="figs">
-          <div><strong id="f-prot">1,150</strong><span>proteins</span></div>
-          <div><strong id="f-gen">1,121</strong><span>genomes</span></div>
-          <div><strong id="f-phy">55</strong><span>GTDB phyla</span></div>
-          <div class="hi"><strong id="f-amp">933</strong><span>with the primer region</span></div>
-        </div>
-      </div>
-      <div class="chart">
-        <h3>Bacteroidota are the largest group</h3>
-        <p class="note">Proteins per phylum, 15 largest, split by clade</p>
-        <div id="phyla"><p class="note" id="loadmsg">Loading data…</p></div>
-        <div class="key"><span class="a">NrfA</span><span class="b">NrfA-CXXCH</span></div>
-      </div>
-    </div>
+    <h1><i>nrfA</i> reference database</h1>
+    <p>NrfA proteins with taxonomy, for naming <i>nrfA</i> amplicon sequences</p>
+    <nav><a href="#identify">Identify a sequence</a><a href="#browse">Browse</a><a href="#phyla">Phyla and primer coverage</a><a href="#limits">How the limits were set</a><a href="#soil">Soil samples</a><a href="#download">Download</a><a href="#cite">Cite</a></nav>
   </div>
 </header>
 
 <main class="wrap">
-  <section id="browse">
-    <h2>Browse the proteins</h2>
-    <p class="lead">Search by genome accession, phylum or class, or filter by clade and primer region. Select a row to see the protein and copy its sequence.</p>
-    <div class="tools">
-      <label class="f q">Search<input id="q" type="search" placeholder="e.g. GCA_000007585, Myxococcota, Bacteroidia" autocomplete="off"></label>
-      <label class="f">Phylum<select id="fp"><option value="">All phyla</option></select></label>
-      <label class="f">Clade<select id="fc"><option value="">Both clades</option><option>NrfA</option><option>NrfA-CXXCH</option></select></label>
-      <label class="f">Primer region<select id="fa"><option value="">Any</option><option value="y">Carries it</option><option value="n">Not found</option></select></label>
+  <div class="intro">
+    <div>
+      <p>NrfA is the enzyme that reduces nitrite to ammonium (DNRA), which keeps nitrogen in the soil. For 16S rRNA there is SILVA, but SILVA has no <i>nrfA</i>. I needed to know which organisms the <i>nrfA</i> reads from 144 soil samples came from, so I built this small reference. The samples are from the Swedish field trials in <a href="https://doi.org/10.1016/j.soilbio.2025.109858">Saghaï et al. (2025)</a>, BioProject PRJNA1187866.</p>
+      <p>It holds <b>1,150 proteins from 1,121 genomes</b> in 55 GTDB phyla. I did not collect the sequences myself. They are the curated set of <a href="#cite">Saghaï et al. (2023)</a>. I added the database, the primer region, and a test of how far a match can be trusted.</p>
+      <p>You can paste a sequence to see what it matches, look through the proteins, or download everything.</p>
     </div>
-    <div class="grid2">
-      <div class="card">
-        <table class="stack" id="tbl">
-          <thead><tr><th>Accession</th><th>Phylum</th><th>Class</th><th>Clade</th><th style="text-align:end">Length (aa)</th><th style="text-align:end">Insert (nt)</th></tr></thead>
-          <tbody></tbody>
-        </table>
-        <div class="pager"><span id="count">0 proteins</span><div><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
-      </div>
-      <div class="card" id="detail">
-        <h3 id="d-title">Select a protein</h3>
-        <p class="small" id="d-hint">Its genome, taxonomy and sequence appear here.</p>
-        <dl id="d-list"></dl>
-        <div id="d-seqbox" hidden>
-          <div id="seq"></div>
-          <div class="row"><button class="btn" id="copy" type="button">Copy FASTA</button><span id="copied"></span></div>
-        </div>
-      </div>
+    <figure>
+      <div class="gene"><i></i><b style="left:0">1</b><b style="right:0">about 500 amino acids</b></div>
+      <svg class="fan" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><polygon points="48.8,0 65,0 100,10 0,10"/></svg>
+      <div class="zoom"><span class="site">QCH.E</span><span class="mid">about 65 to 70 amino acids</span><span class="site">C..CHM</span></div>
+      <div class="zlab"><span>nrfAF2awMOD</span><span>nrfAR1MOD</span></div>
+      <figcaption>The part of NrfA that the primers amplify, at its typical (median) position. This part is what gets compared. A dot means any amino acid.</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="identify">Identify a sequence</h2>
+  <label for="id-seq">Paste <i>nrfA</i> DNA or protein, plain or FASTA, up to 20 sequences</label>
+  <textarea id="id-seq" spellcheck="false" autocomplete="off" placeholder=">my_sequence"></textarea>
+  <div class="row"><button class="main" id="id-run" type="button" disabled>Identify</button><button id="id-ex" type="button" disabled>Load example</button><button id="id-clear" type="button">Clear</button><button id="id-copy" type="button" hidden>Copy results as a table</button><span class="note" id="id-status" role="status">Loading the reference proteins…</span></div>
+  <p class="note">The comparison runs on your own computer. Your sequence is not uploaded.</p>
+  <div id="id-out"></div>
+
+  <div class="cols" style="margin-top:26px">
+    <div>
+      <h3>What the result means</h3>
+      <table><thead><tr><th>Identity to closest match</th><th>What can be said</th></tr></thead><tbody>
+        <tr><td>87% or more</td><td>NrfA, with clade, phylum and class</td></tr>
+        <tr><td>51 to 86%</td><td>NrfA, with clade only</td></tr>
+        <tr><td>below 51%</td><td>not confirmed as NrfA</td></tr>
+      </tbody></table>
+      <p>DNA is translated in all six reading frames. If both primer sites are found, only the piece between them is used. It is then aligned to the same region of 933 reference proteins, and the best match decides the name.</p>
     </div>
-  </section>
-
-  <section id="primers">
-    <h2>The primers miss some phyla</h2>
-    <p class="lead">Share of reference proteins in which both primer sites were found at the amino-acid level (motifs QCH.E and C..CH[ML]). Phyla with low coverage are probably under-detected by these amplicons.</p>
-    <div class="card" id="cov"></div>
-  </section>
-
-  <section id="validation">
-    <h2>Clade is right in 99.8 % of tests; phylum needs 87 % identity</h2>
-    <p class="lead">Leave-one-genome-out test: each primer-region peptide was named from its best hit among peptides of other genomes (local alignment, BLOSUM62, identity over query length). Bars show the share named correctly in each identity range; the number of test peptides is in brackets.</p>
-    <div class="groups" id="val"></div>
-    <div class="rules">
-      <div><strong>51 %</strong><span>Called NrfA. Shuffled peptides reached at most 29 %, ONR proteins at most 49 %.</span></div>
-      <div><strong>30 %</strong><span>Clade given. Right in 99.8 % of tests above it.</span></div>
-      <div class="hi"><strong>87 %</strong><span>Phylum given. Right in 95.7 % above it, but only 25 % of references have such a close relative.</span></div>
-      <div class="hi"><strong>87 %</strong><span>Class given. Right in 96.5 % above it.</span></div>
+    <div>
+      <h3>Before you trust a name</h3>
+      <ul>
+        <li>The limits hold only for the piece between the primers, not for other parts of the gene.</li>
+        <li>Remove a leftover primer if your reads have only one of the two.</li>
+        <li>217 reference proteins lack the primer sites. A new NrfA of that kind can come out as "not confirmed".</li>
+        <li>Even above 87%, about 1 in 20 phylum names was wrong in my test.</li>
+      </ul>
     </div>
-  </section>
+  </div>
 
-  <section id="download">
-    <h2>Download</h2>
-    <p class="lead">Release v1.0, 31 December 2026. All files are free to reuse under CC BY 4.0 with credit to the original authors.</p>
-    <div class="card scroll">
-      <table class="stack"><thead><tr><th>File</th><th>Contents</th><th>Size</th></tr></thead><tbody id="files"></tbody></table>
+  <h2 id="browse">Browse the proteins</h2>
+  <p>The full list of reference proteins behind the tool above. Use it to see whether an organism is in the database, or to copy its NrfA sequence.</p>
+  <div class="tools">
+    <label class="q">Accession, phylum or class<input id="q" type="search" placeholder="e.g. Myxococcota" autocomplete="off"></label>
+    <label>Phylum<select id="fp"><option value="">All</option></select></label>
+    <label>Clade<select id="fc"><option value="">Both</option><option>NrfA</option><option>NrfA-CXXCH</option></select></label>
+    <label>Primer sites<select id="fa"><option value="">Any</option><option value="y">Both found</option><option value="n">Not found</option></select></label>
+  </div>
+  <div class="browse">
+    <div>
+      <table id="tbl"><thead><tr><th>Accession</th><th>Phylum</th><th class="opt">Class</th><th>Clade</th><th class="n opt">Length (aa)</th></tr></thead><tbody></tbody></table>
+      <div class="row" style="justify-content:space-between"><span class="note" id="count"></span><span class="row" style="margin:0"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></span></div>
     </div>
-    <p class="small">To rebuild everything from the source files, see the scripts and README in the <a id="repo" href="#">GitHub repository</a>.</p>
-  </section>
+    <div id="detail">
+      <h3 id="d-title">No protein selected</h3>
+      <div id="d-hint" class="note">Click a row to see its genome and sequence.</div>
+      <dl id="d-list"></dl>
+      <div id="d-seqbox" hidden><div id="seq"></div><div class="row"><button id="copy" type="button">Copy FASTA</button><span class="note" id="copied"></span></div></div>
+    </div>
+  </div>
 
-  <section id="cite">
-    <h2>Credit and citation</h2>
-    <p class="lead">The sequences and their curation are the work of Saghaï A, Pold G, Jones CM and Hallin S (2023). Phyloecology of nitrate ammonifiers and their importance relative to denitrifiers in global terrestrial biomes. <i>Nature Communications</i> 14: 8249. Data: <a href="https://doi.org/10.5281/zenodo.8026657">Zenodo 10.5281/zenodo.8026657</a> (version R1), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please cite them if you use this database.</p>
-    <p class="lead">What this database adds: alignment gaps removed, each protein joined with its genome's GTDB taxonomy and quality, the primer region cut out, and identity thresholds from a leave-one-out test. It was built as a learning project and used to classify <i>nrfA</i> amplicon reads from 144 soil samples (BioProject PRJNA1187866).</p>
-  </section>
+  <h2 id="phyla">Phyla and primer coverage</h2>
+  <p>The last column shows how many of the reference proteins in each phylum have both primer sites. Where it is low, these primers probably miss much of that phylum in real samples. Click a phylum to list its proteins.</p>
+  <table id="cov"><thead><tr><th>Phylum</th><th class="n">Proteins</th><th class="n opt">NrfA</th><th class="n opt">NrfA-CXXCH</th><th style="width:42%">With both primer sites</th></tr></thead><tbody></tbody></table>
+  <p class="note">Phyla with at least 10 proteins. Orange: fewer than half have both sites.</p>
+
+  <h2 id="limits">How the limits were set</h2>
+  <div class="cols">
+    <div>
+      <p>I hid the proteins of one genome at a time and searched them against all the others, as if they came from an unknown organism. Then I checked whether the closest match had the right name.</p>
+      <p>The limit for phylum and class is the lowest identity at which at least 95% of the names were right. That is <b>87%</b>: 96% of phyla and 97% of classes were right above it. Only a quarter of the proteins have such a close relative, so many sequences will get a clade but no phylum.</p>
+      <p>The limit for calling something NrfA at all is <b>51%</b>. ONR, a related enzyme that is not NrfA, reached 49%. Shuffled sequences reached 29%.</p>
+      <p class="note">Local alignment, BLOSUM62, gap opening 10 and extension 1. Identity is counted over the length of the query.</p>
+    </div>
+    <div>
+      <table id="val"><thead><tr><th>Identity</th><th class="n">Tested</th><th class="n">Clade right</th><th class="n">Phylum right</th><th class="n">Class right</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <h2 id="soil">Use on soil samples</h2>
+  <div class="cols">
+    <div>
+      <p>I used the database to name the <i>nrfA</i> reads from 144 plots in three long-term field trials in Sweden. The reads are public (BioProject PRJNA1187866) and belong to the project of <a href="https://doi.org/10.1016/j.soilbio.2025.109858">Saghaï et al. (2025)</a>. That paper counted <i>nrfA</i> copies but did not report which organisms carry the gene.</p>
+      <p>Compared with the 2023 reference proteins, the named reads come mostly from Proteobacteria, Myxococcota and Acidobacteriota. The sites differ: Myxococcota make up about a third of the reads at Röbäcksdalen, but only 1 to 2% at Säby and Lönnstorp.</p>
+      <p>Half or more of the reads at each site are NrfA but have no relative in this database close enough to name the phylum. Many soil bacteria with <i>nrfA</i> are still missing from the reference.</p>
+      <p class="note">This is my own analysis, not a result of either paper, and it has not been peer reviewed. The shares are of amplicon reads. They do not show how much <i>nrfA</i> is in the soil or whether the gene is active.</p>
+    </div>
+    <div>
+      <table><thead><tr><th>Share of <i>nrfA</i> reads</th><th class="n">Röbäcks&shy;dalen</th><th class="n">Säby</th><th class="n">Lönnstorp</th></tr></thead><tbody>
+      <tr><td>Proteobacteria</td><td class="n">10%</td><td class="n">25%</td><td class="n">25%</td></tr>
+      <tr><td>Myxococcota</td><td class="n">34%</td><td class="n">1%</td><td class="n">2%</td></tr>
+      <tr><td>Acidobacteriota</td><td class="n">4%</td><td class="n">6%</td><td class="n">2%</td></tr>
+      <tr><td>Desulfobacterota_B</td><td class="n">1%</td><td class="n">1%</td><td class="n">5%</td></tr>
+      <tr><td>Other phyla</td><td class="n">1%</td><td class="n">1%</td><td class="n">8%</td></tr>
+      <tr><td>NrfA, phylum not known</td><td class="n">50%</td><td class="n">66%</td><td class="n">58%</td></tr>
+      </tbody></table>
+      <p class="note">Mean of 48 plots per site. A phylum is given only from 87% identity. Rounded, so a column may not add up to exactly 100%.</p>
+    </div>
+  </div>
+
+  <h2 id="download">Download</h2>
+  <p>The same database as files, for searching many sequences at once or using it in your own scripts. Version 1.0, 31 December 2026. Free to reuse under CC BY 4.0, with credit to the original authors.</p>
+  <table><thead><tr><th>File</th><th>Contents</th><th class="n">Size</th></tr></thead><tbody id="files"></tbody></table>
+  <p>The scripts that built the database are in the <a id="repo" href="#">GitHub repository</a>. Found a mistake? Please <a id="issue" href="#">open an issue</a> there.</p>
+
+  <h2 id="cite">Cite</h2>
+  <p>If you use the sequences, please cite the people who collected and curated them:</p>
+  <p>Saghaï A, Pold G, Jones CM, Hallin S (2023). Phyloecology of nitrate ammonifiers and their importance relative to denitrifiers in global terrestrial biomes. <i>Nature Communications</i> 14: 8249. Data: <a href="https://doi.org/10.5281/zenodo.8026657">doi.org/10.5281/zenodo.8026657</a> (version R1, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
 </main>
-<footer><div class="wrap">nrfA reference database v1.0 · Built by Karpagavalli, December 2026 · Source data CC BY 4.0, Saghaï et al. (2023)</div></footer>
+<footer><div class="wrap">nrfA reference database v1.0. Built by Ramprasadh, December 2026.</div></footer>
 
+<script src="js/identify.js"></script>
 <script>
 {
 const REPO = 'RamprasadhSV/nrfA_reference_db';   // GitHub owner/repository
 const REL = `https://github.com/${REPO}/releases/download/v1.0/`;
-const PAGE = 50;
+const PAGE = 20;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => n.toLocaleString('en-GB');
@@ -193,16 +238,20 @@ const files = [
   ['nrfA_classification_rules.tsv', 'Identity thresholds for naming', '1 KB'],
   ['md5sums.txt', 'Checksums of the files above', '1 KB']
 ];
-$('files').innerHTML = files.map(([f, d, s]) => `<tr><td><a href="${REL}${f}">${f}</a></td><td>${d}</td><td>${s}</td></tr>`).join('');
+$('files').innerHTML = files.map(([f, d, s]) => `<tr><td><a href="${REL}${f}">${f}</a></td><td>${d}</td><td class="n">${s}</td></tr>`).join('');
 $('repo').href = `https://github.com/${REPO}`;
+$('issue').href = `https://github.com/${REPO}/issues`;
+
+// Whole percentages for readers. An identity is rounded down, so 86.9 never looks like it passed 87.
+// An accuracy is rounded, but only a true 100 is shown as 100.
+const whole = Math.floor;
+const share = v => v < 100 ? Math.min(99, Math.round(v)) : 100;
 
 const val = [
-  ['40–50 %', 3, 100, 66.7, 66.7], ['50–60 %', 17, 100, 64.7, 58.8], ['60–70 %', 82, 98.8, 74.4, 62.2],
-  ['70–80 %', 252, 99.6, 77.8, 68.7], ['80–90 %', 468, 100, 85.9, 81.4], ['90–100 %', 111, 100, 97.3, 98.2]
+  ['40–50%', 3, 100, 66.7, 66.7], ['50–60%', 17, 100, 64.7, 58.8], ['60–70%', 82, 98.8, 74.4, 62.2],
+  ['70–80%', 252, 99.6, 77.8, 68.7], ['80–90%', 468, 100, 85.9, 81.4], ['90–100%', 111, 100, 97.3, 98.2]
 ];
-$('val').innerHTML = [['Same clade', 2], ['Same phylum', 3], ['Same class', 4]].map(([t, k]) =>
-  `<div class="card"><h3>${t}</h3>` + val.map(r => `<div class="lbar"><span>${r[0]} (${r[1]})</span><span class="t"><i class="${r[k] >= 95 ? 'hit' : ''}" style="width:${r[k]}%"></i></span><span class="v">${r[k]}%</span></div>`).join('') + '</div>'
-).join('');
+document.querySelector('#val tbody').innerHTML = val.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td>` + r.slice(2).map(v => `<td class="n">${share(v)}%</td>`).join('') + '</tr>').join('');
 
 let all = [], view = [], page = 0, cur = null;
 
@@ -214,7 +263,7 @@ function render() {
   page = Math.min(page, pages - 1);
   const rows = view.slice(page * PAGE, page * PAGE + PAGE);
   document.querySelector('#tbl tbody').innerHTML = rows.map((r, i) =>
-    `<tr tabindex="0" data-i="${page * PAGE + i}" class="${r === cur ? 'on' : ''}"><td>${esc(r.id)}</td><td>${esc(r.phylum)}</td><td>${esc(r.cls)}</td><td><span class="tag ${r.clade === 'NrfA-CXXCH' ? 'x' : ''}">${esc(r.clade)}</span></td><td class="n">${esc(r.len)}</td><td class="n">${r.insert == null ? '–' : esc(r.insert)}</td></tr>`).join('');
+    `<tr tabindex="0" data-i="${page * PAGE + i}" class="${r === cur ? 'on' : ''}"><td>${esc(r.id)}</td><td>${esc(r.phylum)}</td><td class="opt">${esc(r.cls)}</td><td>${esc(r.clade)}</td><td class="n opt">${esc(r.len)}</td></tr>`).join('');
   $('count').textContent = view.length ? `${fmt(page * PAGE + 1)}–${fmt(page * PAGE + rows.length)} of ${fmt(view.length)} proteins` : 'No proteins match';
   $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1;
 }
@@ -224,7 +273,7 @@ function show(r) {
   $('d-title').textContent = r.id;
   $('d-hint').innerHTML = `<a href="https://www.ncbi.nlm.nih.gov/datasets/genome/${encodeURIComponent(r.acc)}/">Genome ${esc(r.acc)} at NCBI</a>`;
   const items = [['Phylum', r.phylum], ['Class', r.cls], ['Clade', r.clade], ['Length', r.len + ' aa'], ['Genome type', r.type],
-    ['Completeness', r.busco == null ? '–' : r.busco + ' % (BUSCO)'], ['nrfA copies', r.copies ?? '1'],
+    ['Completeness', r.busco == null ? '–' : whole(r.busco) + '% (BUSCO)'], ['nrfA copies', r.copies ?? '1'],
     ['Primer region', r.insert == null ? 'not found' : `${r.insert} nt insert${r.strict ? ', exact motifs' : ', relaxed motifs'}`]];
   $('d-list').innerHTML = items.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   $('seq').textContent = r.seq;
@@ -232,7 +281,7 @@ function show(r) {
   render();
 }
 
-document.querySelector('#tbl tbody').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) show(view[+tr.dataset.i]); });
+document.querySelector('#tbl tbody').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) { show(view[+tr.dataset.i]); if (innerWidth <= 820) $('detail').scrollIntoView({ block: 'start' }); } });
 document.querySelector('#tbl tbody').addEventListener('keydown', e => { if (e.key === 'Enter') { const tr = e.target.closest('tr'); if (tr) show(view[+tr.dataset.i]); } });
 for (const id of ['q', 'fp', 'fc', 'fa']) $(id).addEventListener('input', () => { page = 0; render(); });
 $('prev').addEventListener('click', () => { page--; render(); });
@@ -243,30 +292,100 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(fa); $('copied').textContent = 'Copied'; } catch { $('copied').textContent = 'Copy was blocked; select the sequence instead'; }
 });
 
-function summary() {
-  const ph = {}, gen = new Set();
-  for (const r of all) { gen.add(r.acc); const p = ph[r.phylum] ||= [0, 0, 0, 0]; p[r.clade === 'NrfA' ? 0 : 1]++; if (r.insert != null) p[2]++; p[3]++; }
-  $('f-prot').textContent = fmt(all.length); $('f-gen').textContent = fmt(gen.size);
-  $('f-phy').textContent = Object.keys(ph).length; $('f-amp').textContent = fmt(all.filter(r => r.insert != null).length);
-  const top = Object.entries(ph).sort((a, b) => b[1][3] - a[1][3]);
-  const max = top[0][1][3];
-  $('phyla').innerHTML = top.slice(0, 15).map(([n, v]) =>
-    `<div class="bar"><span class="lab" title="${esc(n)}">${esc(n)}</span><span class="track"><i class="k1" style="width:${100 * v[0] / max}%"></i><i class="k2" style="width:${100 * v[1] / max}%"></i></span><span class="num">${v[3]}</span></div>`).join('');
-  $('fp').innerHTML += Object.keys(ph).sort().map(n => `<option>${esc(n)}</option>`).join('');
-  $('cov').innerHTML = top.filter(([, v]) => v[3] >= 10).map(([n, v]) => {
-    const pc = Math.round(100 * v[2] / v[3]);
-    return `<div class="lbar"><span>${esc(n)} (${v[3]})</span><span class="t"><i class="${pc < 50 ? 'hit' : ''}" style="width:${pc}%"></i></span><span class="v">${pc}%</span></div>`;
-  }).join('') + '<p class="small">Phyla with at least 10 reference proteins. Pink: under half carry both primer sites.</p>';
+// Identify my sequence ------------------------------------------------------------
+const THR = { nrfA: 51, clade: 30, phylum: 87, cls: 87 };   // table classification_rule,% identity
+const MAX_SEQ = 20;
+let refs = null, results = [];
+
+function verdict(r) {
+  const top = r.hits[0].ref;
+  const near = `Its closest match is from ${top.phylum} (${top.cls}), at ${whole(r.identity)}% identity.`;
+  if (r.exact && !r.nrfA) return ['yes', `Identical to NrfA reference ${r.exact.id}`, `This is a known NrfA protein from ${r.exact.phylum} (${r.exact.cls}), clade ${r.exact.clade}. The matches below use only the piece between the primers, which was not found here, so ignore their low identity.`];
+  if (r.mode === 'short') return ['', 'Too short to name', `Only ${r.len} amino acids could be compared, and at least 50 are needed. ${near} This is a closest match only.`];
+  if (!r.nrfA) return ['', 'Not confirmed as NrfA', `${near} That is below the ${THR.nrfA}% needed. It may be another protein, a different part of <i>nrfA</i>, or an NrfA without these primer sites.`];
+  if (r.mode === 'long') return ['yes', `NrfA, clade ${r.clade}`, `${near} The primer sites were not found, so the closest region was compared and no phylum or class is given.`];
+  if (!r.phylum) return ['yes', `NrfA, clade ${r.clade}`, `${near} Phylum and class need ${THR.phylum}%, so they stay unconfirmed.`];
+  return ['yes', `NrfA, clade ${r.clade}, ${r.phylum}, ${r.cls}`, `The best match is ${whole(r.identity)}% identical. At least ${THR.phylum}% is needed to give a phylum and class.`];
 }
+
+function card(name, r, open) {
+  if (r.error) return `<details class="result" open><summary>${esc(name)}</summary><p>${esc(r.error)}</p></details>`;
+  const [, title, text] = verdict(r).map((t, i) => i === 2 ? esc(t).replace(/&lt;(\/?)i&gt;/g, '<$1i>') : esc(t));
+  const used = `${r.type === 'DNA' ? `DNA, ${esc(r.from)}. ` : 'Protein. '}Compared: ${r.len} amino acids${r.cut ? ', cut at the primer sites' : ''}.`;
+  return `<details class="result" ${open ? 'open' : ''}><summary>${esc(name)}</summary>
+    <div class="verdict">${title}</div><p>${text}</p>
+    ${r.exact && r.nrfA ? `<p>This sequence is identical to part or all of reference protein <b>${esc(r.exact.id)}</b> (${esc(r.exact.phylum)}, ${esc(r.exact.cls)}, clade ${esc(r.exact.clade)}).</p>` : ''}
+    <table><thead><tr><th>Closest matches</th><th>Phylum</th><th class="opt">Class</th><th>Clade</th><th class="n">Identity</th><th class="n opt">Score</th></tr></thead><tbody>
+    ${r.hits.map(h => `<tr data-id="${esc(h.ref.id)}" tabindex="0"><td>${esc(h.ref.id)}</td><td>${esc(h.ref.phylum)}</td><td class="opt">${esc(h.ref.cls)}</td><td>${esc(h.ref.clade)}</td><td class="n">${whole(h.identity)}%</td><td class="n opt">${h.score}</td></tr>`).join('')}
+    </tbody></table><p class="note">${used} Identity is rounded down to a whole number. The score is the total alignment score (BLOSUM62). Higher is better, and it sets the order. Select one to see its protein.</p></details>`;
+}
+
+async function runIdentify() {
+  const recs = NrfaId.parse($('id-seq').value), out = $('id-out');
+  out.innerHTML = ''; results = []; $('id-copy').hidden = true;
+  if (!recs.length) { $('id-status').textContent = 'Paste a sequence first.'; return; }
+  if (recs.length > MAX_SEQ) { $('id-status').textContent = `That is ${recs.length} sequences. Please paste ${MAX_SEQ} or fewer.`; return; }
+  $('id-run').disabled = $('id-ex').disabled = $('id-clear').disabled = true;
+  try {
+    for (let i = 0; i < recs.length; i++) {
+      $('id-status').textContent = `Comparing sequence ${i + 1} of ${recs.length}…`;
+      await new Promise(r => setTimeout(r));
+      const r = await NrfaId.identify(recs[i].seq, refs, THR, { tick() {} });
+      results.push([recs[i].name, r]);
+      out.insertAdjacentHTML('beforeend', card(recs[i].name, r, recs.length <= 3 || i === 0));
+    }
+    $('id-copy').hidden = false;
+    $('id-status').textContent = recs.length === 1 ? 'Done' : `Done, ${recs.length} sequences`;
+  } catch (e) { $('id-status').textContent = 'Something went wrong with this sequence. Please check it and try again.'; }
+  $('id-run').disabled = $('id-ex').disabled = $('id-clear').disabled = false;
+}
+function openHit(e) {
+  const tr = e.target.closest('tr[data-id]');
+  if (!tr) return;
+  show(all.find(r => r.id === tr.dataset.id));
+  $('detail').scrollIntoView({ block: 'center' });
+}
+$('id-run').addEventListener('click', runIdentify);
+$('id-clear').addEventListener('click', () => { $('id-seq').value = $('id-out').innerHTML = $('id-status').textContent = ''; results = []; $('id-copy').hidden = true; });
+$('id-copy').addEventListener('click', async () => {      // tab-separated, pastes straight into Excel
+  const clean = s => String(s ?? '').replace(/[\t\r\n]+/g, ' ').replace(/^[=+\-@]/, "'$&");
+  const lines = [['sequence', 'NrfA', 'clade', 'phylum', 'class', 'closest_match', 'closest_match_phylum', 'identity_percent', 'note']];
+  for (const [name, r] of results) lines.push(r.error ? [name, '', '', '', '', '', '', '', r.error]
+    : [name, r.nrfA || r.exact ? 'yes' : 'not confirmed', r.clade, r.phylum, r.cls, r.hits[0].ref.id, r.hits[0].ref.phylum, r.identity, r.exact ? 'identical to reference ' + r.exact.id : '']);
+  try { await navigator.clipboard.writeText(lines.map(l => l.map(clean).join('\t')).join('\n')); $('id-status').textContent = 'Copied. Paste it into Excel or a text file.'; } catch { $('id-status').textContent = 'The browser blocked copying.'; }
+});
+$('id-ex').addEventListener('click', () => {
+  const r = all.find(x => x.id === 'GCA_016718565.1');
+  $('id-seq').value = `>Example: reference protein ${r.id}, should match itself at 100%\n${r.seq.match(/.{1,60}/g).join('\n')}`;
+  runIdentify();
+});
+$('id-out').addEventListener('click', openHit);
+$('id-out').addEventListener('keydown', e => { if (e.key === 'Enter') openHit(e); });
+function summary() {
+  const ph = {};
+  for (const r of all) { const p = ph[r.phylum] ||= { n: 0, a: 0, b: 0, sites: 0 }; p.n++; p[r.clade === 'NrfA' ? 'a' : 'b']++; if (r.insert != null) p.sites++; }
+  $('fp').innerHTML += Object.keys(ph).sort().map(n => `<option>${esc(n)}</option>`).join('');
+  document.querySelector('#cov tbody').innerHTML = Object.entries(ph).filter(([, v]) => v.n >= 10).sort((x, y) => y[1].n - x[1].n).map(([n, v]) => {
+    const pc = share(100 * v.sites / v.n);
+    return `<tr><td><button class="plain" type="button" data-p="${esc(n)}">${esc(n)}</button></td><td class="n">${v.n}</td><td class="n opt">${v.a}</td><td class="n opt">${v.b}</td><td><span class="pbar ${pc < 50 ? 'low' : ''}" style="width:${pc * 0.72}%"></span> ${pc}%</td></tr>`;
+  }).join('');
+}
+$('cov').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]');
+  if (!b) return;
+  $('q').value = $('fc').value = $('fa').value = ''; $('fp').value = b.dataset.p; page = 0; render();
+  $('browse').scrollIntoView();
+});
 
 (async () => {
   try {
     const res = await fetch('data/nrfA_reference.json');
-    const reader = res.body.getReader(); const parts = []; let got = 0;
-    for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; $('loadmsg').textContent = `Loading data… ${Math.round(got / 1024)} KB`; }
-    all = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+    if (!res.ok) throw new Error(res.status);
+    all = await res.json();
     summary(); render();
-  } catch (e) { $('phyla').innerHTML = '<p class="note">The data file could not be loaded.</p>'; }
+    refs = NrfaId.prepare(all);
+    $('id-run').disabled = $('id-ex').disabled = false; $('id-status').textContent = '';
+  } catch (e) { $('id-status').textContent = 'The reference proteins could not be loaded.'; }
 })();
 }
 </script>

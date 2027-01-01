@@ -1,24 +1,18 @@
 """
 03_inspect_nrfA_reads.py
-Step 2 of the plan: look at real nrfA amplicon reads before processing them.
+I look at real nrfA reads from 3 samples (one per site) before processing all of
+them: where the primers start, and how long the piece between the primers is.
 
-The nrfA amplicons of BioProject PRJNA1187866 were made with the primers
-(Saghai et al. 2025, Table S2; Cannon et al. 2019):
+Primers (Saghai et al. 2025, Table S2; Cannon et al. 2019):
     nrfAF2awMOD  GSICARTGYCAYGTIGARTA   (forward, 20 nt)
     nrfAR1MOD    GGCATRTGRCARTCIRYRCA   (reverse, 20 nt)
-I = inosine, which pairs with any base, so it is treated like N.
+I = inosine, which pairs with any base, so I treat it like N.
 
-What the script does
-  1. asks ENA for the list of runs in the BioProject and keeps the 144 nrfA runs
-     -> data/nrfA_runs.tsv
-  2. downloads 3 runs (one per site) to data/raw/, checking md5
-  3. for each run: read count and length, where the primer starts in R1 and R2,
-     and where R1 reads through into the reverse primer, which gives the length of
-     the gene piece between the primers (it differs between organisms)
-     -> results/read_check.tsv
-
-Run from the project folder in Anaconda Prompt:
+Run from the project folder:
     python scripts\\03_inspect_nrfA_reads.py
+
+Output: data/nrfA_runs.tsv (the 144 nrfA runs), 3 runs in data/raw/,
+        results/read_check.tsv
 """
 
 import collections
@@ -58,7 +52,7 @@ def get(url, tries=4):
         try:
             with urllib.request.urlopen(url, timeout=300) as r:
                 return r.read()
-        except Exception as e:                      # network hiccup: wait and retry
+        except Exception as e:
             if attempt == tries:
                 raise
             print(f"  {e}; retrying in {10 * attempt} s")
@@ -103,7 +97,7 @@ def sequences(path):
 
 
 def first_position(path, primer, window=None):
-    """Where does the primer start in each read? Returns a Counter of positions."""
+    """Count where the primer starts in the reads."""
     rx = pattern(primer)
     counts = collections.Counter()
     for s in sequences(path):
@@ -123,8 +117,8 @@ def main():
         n = sum(lengths.values())
         f_pos = first_position(r1, PRIMER_F, window=40)
         r_pos = first_position(r2, PRIMER_R, window=40)
-        # Where does R1 run into the reverse primer? Search for its first 12 nt only,
-        # so that a mismatch near the primer's 3' end does not hide it.
+        # Where R1 runs into the reverse primer. I search for the first 12 nt only,
+        # so a mismatch near the end of the primer does not hide it.
         through = first_position(r1, revcomp(PRIMER_R)[:12])
         top = lambda c: c.most_common(1)[0]
         f_start, f_n = top(f_pos)

@@ -1,25 +1,26 @@
 # 02_explore_refdb.R
-# Look inside the nrfA reference database built by scripts/01_build_nrfA_refdb.py.
-# Run in RStudio with the nrfA_reference_db project open (the working directory is the project folder).
+# I look at the reference tables with a few queries.
+#
+# Run: source("scripts/02_explore_refdb.R", echo = TRUE)
 
 library(DBI)
 library(RSQLite)
 
 con <- dbConnect(RSQLite::SQLite(), "database/nrfA_refdb.sqlite")
 
-# 1. Which tables are there, and which columns does each table have?
+# 1. Tables and columns
 dbListTables(con)
 for (t in dbListTables(con)) {
   cat("\n", t, ":", paste(dbListFields(con, t), collapse = ", "), "\n")
 }
 
-# 2. Where do the data come from? (provenance)
+# 2. Source files
 dbGetQuery(con, "SELECT name, doi, file, md5, downloaded FROM source")
 
-# 3. How many proteins per clade?
+# 3. Proteins per clade
 dbGetQuery(con, "SELECT clade, COUNT(*) AS n FROM protein GROUP BY clade")
 
-# 4. Which phyla carry nrfA? JOIN links protein to genome through 'accession'
+# 4. Proteins per phylum
 dbGetQuery(con, "
   SELECT g.phylum_gtdb, COUNT(*) AS n
   FROM protein p JOIN genome g USING (accession)

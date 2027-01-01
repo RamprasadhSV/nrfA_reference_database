@@ -1,15 +1,13 @@
 """
 06_download_nrfA.py
-Step 5a: download all 144 nrfA amplicon runs of PRJNA1187866 from ENA.
+I download all 144 nrfA runs of PRJNA1187866 from ENA (about 3.4 GB). Files that are
+already complete (md5 checked) are skipped, so I can stop and continue.
 
-- Reads the run list written by scripts/03_inspect_nrfA_reads.py (data/nrfA_runs.tsv);
-  if it is missing, it asks ENA again.
-- Skips files that are already complete (md5 checked), so you can stop and restart.
-- Writes data/raw/<sample>_R1.fastq.gz and _R2.fastq.gz, and data/manifest.tsv.
-- About 3.4 GB in total.
-
-Run from the project folder (Anaconda Prompt):
+Run from the project folder:
     python scripts\\06_download_nrfA.py
+
+Input:  data/nrfA_runs.tsv from step 03 (made again if missing)
+Output: data/raw/<sample>_R1.fastq.gz and _R2.fastq.gz, data/manifest.tsv
 """
 
 import csv

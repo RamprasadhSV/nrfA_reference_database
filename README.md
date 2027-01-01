@@ -6,6 +6,8 @@ In one sentence: I built and validated a small nrfA reference database from the 
 
 What I did with it, the results and my interpretation are in [CASE_STUDY.md](CASE_STUDY.md).
 
+**Web page:** https://ramprasadhsv.github.io/nrfA_reference_db/. There you can browse the proteins and identify your own *nrfA* sequence.
+
 ## Why I built this
 In my earlier project I reproduced the 16S rRNA analysis of Saghaï et al. (2025). For 16S I could use SILVA, but SILVA only contains rRNA genes. The same BioProject also has 144 amplicon runs of *nrfA*, the gene for the enzyme that reduces nitrite to ammonium (DNRA, which keeps nitrogen in the soil). To find out which organisms these *nrfA* reads come from, I needed a reference set of *nrfA* genes from organisms whose identity is known. I built that reference myself, at a small scale, so that I understand each part of it.
 
@@ -77,6 +79,7 @@ The downloaded source files (`source/`), the database (`database/`) and the read
 | `10_check_samples.R` | RStudio | Shannon diversity compared with the published values. |
 | `11_ecology_nrfA.R` | RStudio | Diversity, PERMANOVA, links to soil chemistry and qPCR, community composition. |
 | `12_view_database.R` | RStudio | Browse the tables and draw the table diagram. |
+| `13_equal_reads_check.R` | RStudio | Repeats the PERMANOVA with the same number of reads in every sample. |
 
 ## Status
 | Step | What | Status |
@@ -86,7 +89,7 @@ The downloaded source files (`source/`), the database (`database/`) and the read
 | 3 | In silico amplicon: which part of NrfA the primers amplify | Done (29 Dec 2026): 933 of 1,150 references carry both primer sites |
 | 4 | Validation and naming thresholds | Done (29 Dec 2026): NrfA from 51 %; clade right in 99.8 % of tests; phylum and class only from 87 % |
 | 5 | Process the 144 *nrfA* runs | Done (30 Dec 2026): 16,499 ASVs, 99.4 % of reads in frame, median 50,334 reads per sample |
-| 6 | Classify the ASVs | Done (30 Dec 2026): all reads NrfA, 99.5 % NrfA-CXXCH, median 43 % named to phylum |
+| 6 | Classify the ASVs | Done (30 Dec 2026): nearly all ASVs are NrfA (38 of 16,499 fall below 51 %), 99.5 % of reads NrfA-CXXCH, median 43 % named to phylum |
 | 7 | Check against the published nrfA Shannon values | Done (30 Dec 2026): no match (r = 0.2); open question for the authors |
 | 8 | Ecology: ley vs cereal, sites, C:NO₃⁻ | Done (30 Dec 2026): site 42 %, rotation 3 % of community variation; lower diversity under ley |
 
@@ -96,4 +99,10 @@ Python 3.12 (standard library, plus cutadapt 5 for step 5) in conda; R 4.6.2 wit
 ## Credit and licence
 The reference sequences and their curation are the work of Saghaï A, Pold G, Jones CM and Hallin S (2023). Phyloecology of nitrate ammonifiers and their importance relative to denitrifiers in global terrestrial biomes. *Nature Communications* 14: 8249. Data: Zenodo 10.5281/zenodo.8026657, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Please cite them if you use this database.
 
-What I changed from their files: I removed the alignment gaps, joined each protein with its genome metadata, cut out the region between the two primers, and added identity thresholds from my own validation. The *nrfA* reads are from BioProject PRJNA1187866 (Saghaï et al. 2025, *Soil Biology and Biochemistry* 208: 109858).
+What I changed from their files: I removed the alignment gaps, joined each protein with its genome metadata, cut out the region between the two primers, and added identity thresholds from my own validation. The *nrfA* reads are from BioProject PRJNA1187866 (Saghaï et al. 2025, *Soil Biology and Biochemistry* 208: 109858). The soil, qPCR and sample data (`sample_data.csv`) are from the same study, Zenodo 10.5281/zenodo.14169768, CC BY 4.0.
+
+My scripts are under the MIT licence (see `LICENSE`). The database files, tables, figures and text are under CC BY 4.0.
+
+I used AI assistants to help write the scripts and the text. I ran the analysis on my own laptop, and I am responsible for the content.
+
+Ramprasadh

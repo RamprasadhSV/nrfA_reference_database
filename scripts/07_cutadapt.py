@@ -1,23 +1,20 @@
 """
 07_cutadapt.py
-Step 5b: remove the primers from every read pair with cutadapt.
+I remove the primers from every read pair with cutadapt. A fixed trim does not work
+here: the piece between the primers is 196, 208 or 211 nt long, so the 251 nt reads
+run into the opposite primer at different positions.
 
-Why cutadapt and not a fixed trim: the gene piece between the primers is 196, 208
-or 211 nt (different organisms), and the reads (251 nt) run through it into the
-opposite primer. cutadapt finds the primers wherever they are.
-
-For each read we cut:
+What I cut:
     R1:  ^ NNNN + forward primer  ...  reverse complement of the reverse primer
     R2:  ^ NNNN + reverse primer  ...  reverse complement of the forward primer
-"^" means the 5' primer must sit at the start of the read (after the 4 random bases).
-Read pairs without the 5' primer are discarded (not nrfA products), as are pairs
-shorter than 150 nt after trimming. Inosine (I) in the primers is written as N.
+I discard pairs that do not start with the primer and pairs shorter than 150 nt.
+Inosine (I) in the primers is written as N.
 
-Install once (in the soil16s environment):   pip install cutadapt
-Run from the project folder (Anaconda Prompt):
+Run from the project folder (needs: pip install cutadapt):
     python scripts\\07_cutadapt.py
-Output: data/trimmed/<sample>_R1.fastq.gz, _R2.fastq.gz and results/cutadapt_summary.tsv
-Samples that are already trimmed are skipped, so you can stop and restart.
+
+Output: data/trimmed/<sample>_R1.fastq.gz and _R2.fastq.gz,
+        results/cutadapt_summary.tsv
 """
 
 import csv

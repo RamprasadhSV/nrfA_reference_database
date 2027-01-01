@@ -1,26 +1,16 @@
 # 11_ecology_nrfA.R
-# Step 8: what shapes the nrfA (DNRA) community in these soils?
+# I ask what shapes the nrfA community in these soils, with the questions the paper
+# asked for 16S:
+#   a. Diversity: Shannon by site, rotation and fertiliser (rarefied counts, ANOVA per site)
+#   b. Composition: PERMANOVA on Aitchison distance; rotation and fertiliser within sites
+#   c. Links to soil chemistry (envfit) and to the qPCR data (Spearman), per site
+#   d. Who is there: clade and phylum per site and rotation. Most reads are below the
+#      limit for a phylum name, so I also show the phylum of the best hit, as a hint.
 #
-# The same questions as the paper asked for 16S, now for the nrfA gene:
-#   a. Diversity: does nrfA Shannon diversity differ between sites, rotations and
-#      fertiliser levels? (rarefied counts, 100 rarefactions, fixed seed;
-#      ANOVA per site on rotation x fertilisation, as for the qPCR genes in Table S4)
-#   b. Composition: how much of the nrfA community variation is explained by site,
-#      rotation and fertilisation? PERMANOVA (adonis2) on Aitchison distance
-#      (CLR of counts + 1), the version that matched the paper for 16S.
-#      Rotation and fertilisation are tested within sites (strata = site).
-#   c. Links to the N cycle: per site, is nrfA composition related to C:NO3-, nitrate,
-#      pH and total C (envfit on a PCA)? Is nrfA diversity related to the qPCR
-#      nrfA abundance and the nrfA:nir ratio (Spearman)?
-#   d. Who: best-hit phylum and clade per rotation and site. Note: only about 40 %
-#      of reads can be named to phylum with confidence (step 4); the best-hit phylum
-#      of the rest is shown separately and is a hint, not a name.
-#
-# Input : database/nrfA_refdb.sqlite (tables from 09), results/asv_table_nrfA.csv,
+# Run:    source("scripts/11_ecology_nrfA.R", echo = TRUE)
+# Input:  database/nrfA_refdb.sqlite, results/asv_table_nrfA.csv,
 #         data/metadata/sample_data.csv
 # Output: results/ecology_*.csv, results/figures/ecology_*.png
-#
-# Run in RStudio (nrfA_reference_db project): source("scripts/11_ecology_nrfA.R", echo = TRUE)
 
 library(DBI)
 library(vegan)
@@ -41,7 +31,7 @@ stopifnot(!any(is.na(meta$Sample)))
 # a. Diversity ------------------------------------------------------------------------
 depth <- min(rowSums(counts))
 cat("Rarefying to", depth, "reads per sample (smallest sample), 100 times\n")
-rar <- suppressWarnings(lapply(1:100, function(i) rrarefy(counts, depth)))   # "smallest count is 2" is expected
+rar <- suppressWarnings(lapply(1:100, function(i) rrarefy(counts, depth)))   # same warning as in step 10
 meta$shannon <- rowMeans(sapply(rar, diversity))
 meta$richness <- rowMeans(sapply(rar, specnumber))
 

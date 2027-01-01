@@ -1,23 +1,18 @@
 """
 01_build_nrfA_refdb.py
-Build a small nrfA reference database (SQLite + FASTA + taxonomy table).
+I build my nrfA reference database from the curated NrfA proteins of Saghai, Pold,
+Jones & Hallin (2023), Nature Communications 14:8249, Zenodo 10.5281/zenodo.8026657:
+1,150 full-length proteins with GTDB taxonomy for every genome.
 
-Source: the curated NrfA protein set of Saghai, Pold, Jones & Hallin (2023)
-Nature Communications 14:8249, deposited on Zenodo 10.5281/zenodo.8026657.
-It holds 1,150 full-length NrfA proteins from genomes, checked for the
-catalytic motifs, with GTDB taxonomy for every genome.
+I download their alignment and metadata, remove the alignment gaps, and join each
+protein with its taxonomy and clade.
 
-What the script does
-  1. downloads two files from Zenodo (alignment + metadata), checks their md5
-  2. reads the protein alignment and removes the gap characters ("-", ".")
-  3. joins each protein with its taxonomy and clade from the metadata
-  4. writes  database/nrfA_refdb.sqlite   (the database, 3 tables)
-             database/nrfA_ref_proteins.fasta
-             database/nrfA_ref_taxonomy.tsv
-  5. prints a few example queries so you can see what the database is for
-
-Run from the project folder (Python 3, standard library only):
+Run from the project folder:
     python scripts/01_build_nrfA_refdb.py
+
+Output: database/nrfA_refdb.sqlite (tables source, genome, protein)
+        database/nrfA_ref_proteins.fasta
+        database/nrfA_ref_taxonomy.tsv
 """
 
 import csv
@@ -33,12 +28,12 @@ from datetime import date
 from pathlib import Path
 
 RECORD = "8026657"
-OUT = Path("database")                     # built database (git-ignored, rebuild with this script)
-RAW = Path("source/zenodo_8026657")        # downloaded source files (git-ignored)
+OUT = Path("database")
+RAW = Path("source/zenodo_8026657")
 ALN_IN_ZIP = "alignments_and_HMMs/NrfA_alignment_for_HMM.fasta"
 
 
-# md5 checksums published on the Zenodo record (checked 29 Dec 2026)
+# md5 checksums from the Zenodo record
 EXPECTED_MD5 = {
     "alignments_and_HMMs.zip": "ae840f2c47af84897afde6fa34c46156",
     "Metadata_nrfA_assemblies.csv": "55dca887869eeebac8893783b9d51cbb",
@@ -47,8 +42,7 @@ VERSION = "Zenodo record 8026657"
 
 
 def get(url, tries=4):
-    """Download a URL and return the bytes. Zenodo sometimes answers
-    504 Gateway Time-out when busy, so wait and try again a few times."""
+    """Download a URL. I retry because Zenodo sometimes times out."""
     for attempt in range(1, tries + 1):
         try:
             with urllib.request.urlopen(url, timeout=120) as r:
@@ -62,7 +56,7 @@ def get(url, tries=4):
 
 
 def download_files(names):
-    """Download each file once (skip it if it is already there) and check its md5."""
+    """Download each file once and check its md5."""
     RAW.mkdir(parents=True, exist_ok=True)
     for name in names:
         path = RAW / name
@@ -112,7 +106,7 @@ def main():
     # 3. the database: three tables linked by keys
     db_path = OUT / "nrfA_refdb.sqlite"
     if db_path.exists():
-        db_path.unlink()          # rebuild from scratch every time
+        db_path.unlink()          # I rebuild from scratch every time
     con = sqlite3.connect(db_path)
     con.executescript("""
         CREATE TABLE source (
@@ -164,7 +158,7 @@ def main():
                     (sid, acc, "nrfA", m.get("clade"), len(seq), seq, 1))
     con.commit()
 
-    # 4. flat exports, the formats most classification tools read
+    # 4. FASTA and taxonomy files
     with open(OUT / "nrfA_ref_proteins.fasta", "w", encoding="utf-8") as fa, \
          open(OUT / "nrfA_ref_taxonomy.tsv", "w", encoding="utf-8") as tx:
         tx.write("seq_id\tphylum\tclass\tclade\n")
@@ -176,7 +170,7 @@ def main():
                 fa.write(seq[k:k + 60] + "\n")
             tx.write(f"{sid}\t{phy}\t{cla}\t{clade}\n")
 
-    # 5. example queries: what a database lets you ask
+    # 5. quick checks of the content
     print("\nExample queries")
     q = lambda sql: con.execute(sql).fetchall()
     print("Proteins, genomes:", q("SELECT COUNT(*) FROM protein")[0][0],

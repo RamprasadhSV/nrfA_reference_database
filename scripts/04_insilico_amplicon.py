@@ -1,29 +1,22 @@
 """
 04_insilico_amplicon.py
-Step 3 of the plan: which part of NrfA do the amplicon reads cover?
+I cut out of every reference protein the piece that the PCR amplifies, so that I can
+compare the reads with the matching part of each protein.
 
-The primers code for short, conserved amino-acid stretches of NrfA:
-    nrfAF2awMOD  GSI CAR TGY CAY GTI GAR TA   ->  (x) Q  C  H  V  E  (Y)
-    nrfAR1MOD    reverse complement            ->  C [ATVI] D C H M
-In the reads, the gene piece between the primers is 196, 208 or 211 nt
-(step 2). That is 1 nt of the codon after QCHVE plus 65, 69 or 70 whole codons.
+The primers code for two conserved stretches of NrfA:
+    nrfAF2awMOD  ->  Q C H V E
+    nrfAR1MOD    ->  C [ATVI] D C H M
+I search for these motifs and keep the peptide between them, at two levels:
+  strict   QCHVE ... C[ATVI]DCHM   exactly what the primers encode
+  relaxed  QCH.E ... C..CH[ML]     some variation allowed, to keep more references
+I use the relaxed set to classify the reads.
 
-For every reference protein the script looks for the two motifs and cuts out the
-peptide between them: the "in silico amplicon", i.e. what the PCR would give from
-that organism, translated. Two levels:
-  strict   QCHVE ... C[ATVI]DCHM   exactly the amino acids the primers encode
-  relaxed  QCH.E ... C..CH[ML]     allows one variable position in each motif,
-                                    to keep more references for classification
-The relaxed set becomes the reference for classifying the reads later.
-
-Output
-  new table amplicon_region in database/nrfA_refdb.sqlite
-  database/nrfA_amplicon_peptides.fasta
-  results/amplicon_coverage.tsv       (how many references the primers can "see")
-  results/amplicon_lengths.tsv        (length of the piece, to compare with the reads)
-
-Run from the project folder (Anaconda Prompt):
+Run from the project folder:
     python scripts\\04_insilico_amplicon.py
+
+Output: table amplicon_region in database/nrfA_refdb.sqlite
+        database/nrfA_amplicon_peptides.fasta
+        results/amplicon_coverage.tsv, results/amplicon_lengths.tsv
 """
 
 import collections
@@ -36,13 +29,12 @@ DB = Path("database/nrfA_refdb.sqlite")
 RESULTS = Path("results")
 STRICT = (re.compile("QCHVE"), re.compile("C[ATVI]DCHM"))
 RELAXED = (re.compile("QCH.E"), re.compile("C..CH[ML]"))
-GAP_RANGE = (50, 90)          # amino acids between the motifs; reads give 66 to 71
+GAP_RANGE = (50, 90)          # amino acids between the motifs; my reads give 66 to 71
 
 
 def find_window(seq, motifs):
     """Return (start, end) of the peptide between the two motifs, or None.
-    The peptide starts after the residue that follows QCH.E (its codon is cut by the
-    primer) and ends just before the C of the reverse motif."""
+    I skip the residue right after QCH.E, because the primer cuts its codon."""
     f, r = motifs
     for a in f.finditer(seq):
         b = r.search(seq, a.end())

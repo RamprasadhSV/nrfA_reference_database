@@ -1,29 +1,17 @@
 # 09_classify_asvs.R
-# Step 6: name every nrfA ASV with the reference database, using the rules from step 4.
+# I name every nrfA ASV with my reference database. I search each translated ASV
+# against the 933 reference peptides with the same method as in step 05, and use the
+# limits in classification_rule to decide how far I can name it:
+#   below the "is NrfA" limit   not NrfA
+#   above it                    NrfA, with the clade of the best hit
+#   above the phylum limit      also phylum
+#   above the class limit       also class
 #
-# Each translated ASV (results/asv_nrfA_peptides.fasta, from 08_dada2_nrfA.R) is
-# searched against the 933 reference peptides (table amplicon_region), with exactly
-# the same method as in the validation (local alignment, BLOSUM62, identity over the
-# query length). Then the rules in table classification_rule decide how far down
-# the ASV can be named:
-#     identity <  "is NrfA" threshold  -> not NrfA (should be rare)
-#     identity >= "is NrfA" threshold  -> NrfA, clade of the best hit
-#     identity >= phylum threshold     -> also phylum
-#     identity >= class threshold      -> also class
-#
-# The database grows from a reference database into a project database. New tables:
-#     sample      one row per sample, with site, rotation and fertilisation
-#     asv         asv_id, DNA sequence, peptide, length
-#     asv_count   asv_id, sample, reads   (the ASV table in "long" form)
-#     asv_hit     asv_id, best reference hit, identity and the names it gets
-#
-# Input : results/asv_nrfA_peptides.fasta, results/asv_nrfA.fasta, results/asv_table_nrfA.csv,
-#         data/metadata/sample_data.csv (the authors' sample data, copied from Zenodo 14169768)
-# Output: the tables above, results/asv_classification_nrfA.csv,
-#         results/classification_per_sample_nrfA.csv
-#
-# The search is done in chunks of 500 ASVs that are saved, so it can be stopped and resumed.
-# Run in RStudio (nrfA_reference_db project): source("scripts/09_classify_asvs.R", echo = TRUE)
+# Run:    source("scripts/09_classify_asvs.R", echo = TRUE)
+# Input:  the ASV files from step 08, data/metadata/sample_data.csv (the authors'
+#         sample data, Zenodo 10.5281/zenodo.14169768)
+# Output: tables sample, asv, asv_count and asv_hit in the database,
+#         results/asv_classification_nrfA.csv, classification_per_sample_nrfA.csv
 
 library(DBI)
 library(Biostrings)
@@ -45,7 +33,7 @@ asv_pep <- readAAStringSet("results/asv_nrfA_peptides.fasta")
 asv_dna <- readDNAStringSet("results/asv_nrfA.fasta")
 cat("ASVs to classify:", length(asv_pep), "\n")
 
-# 1. Best hit for every ASV, in resumable chunks -------------------------------------
+# 1. Best hit for every ASV, saved in chunks -----------------------------------------
 ck <- "data/processed/checkpoints/classify"
 dir.create(ck, recursive = TRUE, showWarnings = FALSE)
 chunks <- split(seq_along(asv_pep), ceiling(seq_along(asv_pep) / chunk_size))
@@ -74,7 +62,7 @@ hits$nrfA   <- is_nrfa
 hits$clade  <- ifelse(is_nrfa, ref$clade[m], NA)
 hits$phylum <- ifelse(hits$identity >= thr[["phylum"]], ref$phylum[m], ifelse(is_nrfa, "unclassified", NA))
 hits$class  <- ifelse(hits$identity >= thr[["class"]],  ref$class[m],  ifelse(is_nrfa, "unclassified", NA))
-hits$best_hit_phylum <- ref$phylum[m]          # kept for reference, NOT a confident name
+hits$best_hit_phylum <- ref$phylum[m]          # only a hint, not a confident name
 hits$level <- ifelse(!is_nrfa, "not NrfA",
               ifelse(hits$identity >= max(thr[["phylum"]], thr[["class"]]), "class",
               ifelse(hits$identity >= thr[["phylum"]], "phylum", "clade only")))
@@ -86,7 +74,7 @@ long <- data.frame(asv_id = rep(rownames(counts), times = ncol(counts)),
                    reads  = unlist(counts, use.names = FALSE))
 long <- long[long$reads > 0, ]
 
-meta <- read.csv("data/metadata/sample_data.csv", check.names = TRUE)   # second "Rotation" column becomes Rotation.1
+meta <- read.csv("data/metadata/sample_data.csv", check.names = TRUE)   # Rotation.1 = second "Rotation" column
 smp <- data.frame(sample = sub("_nrfA$", "", colnames(counts)))
 smp <- merge(smp, data.frame(sample = meta$Sample, site = meta$Site, block = meta$Block,
                              rotation = meta$Rotation.1, fertilisation = meta$Fertilization_code,

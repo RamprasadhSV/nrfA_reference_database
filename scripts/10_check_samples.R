@@ -1,23 +1,14 @@
 # 10_check_samples.R
-# Step 7: check the results on the real ("unknown") samples.
+# I check my results on the soil samples, where the right answer is not known:
+#   a. the share of reads in the correct reading frame and named NrfA
+#   b. my Shannon diversity against shannon_nrfA in the authors' sample data
+#      (mine: rarefied to the smallest sample, mean of 100 rarefactions)
+#   c. the share of reads I can name to phylum, per site
 #
-# Unknown samples have no right answer, so the checks are indirect:
-#   a. Did the reads behave like nrfA? Share of reads in ASVs with a correct reading
-#      frame and no stop codon (from 08), and share named NrfA by the database (from 09).
-#   b. Is my processing comparable to the authors'? The authors published a Shannon
-#      diversity of the nrfA community for every sample (sample_data.csv, shannon_nrfA),
-#      although they did not analyse the nrfA amplicons in the 2025 paper. If my Shannon
-#      values correlate well with theirs, my nrfA processing is sound.
-#      Shannon is computed on rarefied counts (same depth for all samples), averaged over
-#      100 rarefactions, with a fixed seed.
-#   c. How much could the database name? Share of reads named to phylum, per site.
-#
-# Input : database/nrfA_refdb.sqlite (tables from 09), results/dada2_tracking_nrfA.csv,
+# Run:    source("scripts/10_check_samples.R", echo = TRUE)
+# Input:  database/nrfA_refdb.sqlite, results/dada2_tracking_nrfA.csv,
 #         results/asv_table_nrfA.csv
 # Output: results/check_samples_nrfA.csv, results/figures/shannon_nrfA_vs_published.png
-#
-# Run in RStudio (nrfA_reference_db project): source("scripts/10_check_samples.R", echo = TRUE)
-# Packages (once): install.packages("vegan")
 
 library(DBI)
 library(vegan)
@@ -45,7 +36,7 @@ rownames(counts) <- sub("_nrfA$", "", rownames(counts))
 depth <- min(rowSums(counts))
 cat("Rarefaction depth (smallest sample):", depth, "reads\n")
 if (depth < 1000) cat("Note: the smallest sample has fewer than 1,000 reads; consider dropping it.\n")
-# vegan warns "smallest count is 2": DADA2 removes singletons, so this warning is expected and harmless
+# vegan warns about missing singletons; DADA2 removes them, so I suppress the warning
 shannon  <- suppressWarnings(rowMeans(replicate(100, diversity(rrarefy(counts, depth), index = "shannon"))))
 richness <- suppressWarnings(rowMeans(replicate(100, specnumber(rrarefy(counts, depth)))))
 div <- data.frame(sample = rownames(counts), shannon_mine = round(shannon, 2),

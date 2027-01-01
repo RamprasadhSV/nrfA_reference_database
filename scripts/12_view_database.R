@@ -1,26 +1,24 @@
 # 12_view_database.R
-# Look at my nrfA database inside RStudio: browse tables, draw the table diagram,
-# and run one example query that uses links between tables.
+# I browse the tables of my database, draw how they are linked, and run one query
+# across four tables.
 #
-# One-time install (then renv::snapshot()):
-#   install.packages(c("dm", "dbplyr", "DiagrammeR"))
 # Run: source("scripts/12_view_database.R", echo = TRUE)
 
 library(DBI)
 con <- dbConnect(RSQLite::SQLite(), "database/nrfA_refdb.sqlite")
 
-# 1. Browse: list the tables with their row counts, and open two in the data viewer
+# 1. Row counts, and two tables in the data viewer
 tabs <- dbListTables(con)
 print(data.frame(table = tabs,
                  rows = sapply(tabs, function(t) dbGetQuery(con, paste("SELECT COUNT(*) n FROM", t))$n),
                  row.names = NULL))
-View(dbReadTable(con, "genome"))      # opens as a spreadsheet tab, sortable and searchable
+View(dbReadTable(con, "genome"))
 View(dbReadTable(con, "asv_hit"))
 
-# 2. Diagram: tell dm which column links which table, then draw it in the Viewer pane
+# 2. Diagram of the tables and their links
 library(dm)
-library(dbplyr)      # dm needs it to read from the database
-library(DiagrammeR)  # dm needs it to draw
+library(dbplyr)      # needed by dm
+library(DiagrammeR)  # needed by dm
 db <- dm_from_con(con, learn_keys = FALSE)
 db <- db |>
   dm_add_pk(source, source_id) |>
@@ -36,9 +34,9 @@ db <- db |>
   dm_add_fk(asv_hit, asv_id, asv) |>
   dm_add_fk(asv_count, asv_id, asv) |>
   dm_add_fk(asv_count, sample, sample)
-print(dm_draw(db, view_type = "all", rankdir = "LR"))   # view_type = "keys_only" for a smaller picture
+print(dm_draw(db, view_type = "all", rankdir = "LR"))
 
-# 3. Example query across four tables: share of reads per best-hit phylum at each site
+# 3. Share of reads per best-hit phylum at each site
 q <- dbGetQuery(con, "
   SELECT s.site, g.phylum_gtdb AS phylum, SUM(c.reads) AS reads
   FROM asv_count c

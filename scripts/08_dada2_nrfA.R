@@ -1,34 +1,25 @@
 # 08_dada2_nrfA.R
-# Step 5c: from primer-trimmed reads to nrfA ASVs, then to translated peptides.
+# I turn the trimmed reads into nrfA ASVs and translate them into peptides.
 #
-# Same DADA2 logic as for 16S, with three differences for a protein-coding amplicon:
-#   1. No truncLen: the reads are already cut exactly at both primers by cutadapt
-#      (07_cutadapt.py), and the gene piece has different lengths in different organisms.
-#   2. After merging, keep only sequences whose length fits the reading frame:
-#      the piece starts with the last base of a codon, so length - 1 must be a
-#      multiple of 3 (196, 208, 211 nt ...). Others are sequencing errors (indels).
-#   3. Translate each ASV (from base 2) and drop those with a stop codon (*):
-#      a real nrfA gene piece cannot contain one.
+# Differences from my 16S analysis:
+#   1. No truncation, because cutadapt already cut the reads at both primers and the
+#      length differs between organisms.
+#   2. I keep only ASVs that fit the reading frame. The piece starts with the last base
+#      of a codon, so length - 1 must be a multiple of 3.
+#   3. I translate each ASV and remove those with a stop codon.
 #
-# Resumable, like my 16S script: filtering, error models and every finished sample
-# are saved in data/processed/checkpoints/. If R or the laptop stops, run it again
-# and it continues where it stopped. batch_size limits how many samples one run does.
+# I run it in batches; finished samples are saved in data/processed/checkpoints/.
 #
-# Input : data/manifest.tsv, data/trimmed/<sample>_R1/_R2.fastq.gz
-# Output: results/dada2_tracking_nrfA.csv     reads kept at each step, per sample
-#         results/asv_table_nrfA.csv          ASV x sample counts (frame-checked ASVs)
-#         results/asv_nrfA.fasta              ASV DNA sequences
-#         results/asv_nrfA_peptides.fasta     translated ASVs
-#         results/asv_filter_summary_nrfA.csv what the length and stop-codon checks removed
-#
-# Run in RStudio (nrfA_reference_db project):  source("scripts/08_dada2_nrfA.R", echo = TRUE)
-# Packages (once): BiocManager::install("dada2")
+# Run:    source("scripts/08_dada2_nrfA.R", echo = TRUE)   (repeat until all are done)
+# Input:  data/manifest.tsv, data/trimmed/
+# Output: results/asv_table_nrfA.csv, asv_nrfA.fasta, asv_nrfA_peptides.fasta,
+#         dada2_tracking_nrfA.csv, asv_filter_summary_nrfA.csv
 
 library(dada2)
 library(Biostrings)
 
-batch_size  <- 30            # samples per run of the per-sample step; NA = all at once
-threads     <- 2             # cores for learnErrors and dada (you have 4); FALSE = 1 core. filterAndTrim runs on 1 core on Windows anyway
+batch_size  <- 30            # samples per run; NA = all at once
+threads     <- 2             # CPU cores
 set.seed(2026)
 
 manifest <- read.delim("data/manifest.tsv")

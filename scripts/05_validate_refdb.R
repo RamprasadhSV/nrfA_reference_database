@@ -1,35 +1,23 @@
 # 05_validate_refdb.R
-# Step 4 of the plan: test the database on sequences whose answer we know.
+# I test how well the database names sequences before I use it on soil reads.
 #
-# Idea: before trusting the database on unknown soil reads, check how well it names
-# sequences whose taxonomy is known. Each reference peptide (the in silico amplicon
-# from step 3) is hidden in turn and searched against all the others, like a read
-# from an "unknown" organism. If the best hit has the same phylum, class and clade,
-# the database got it right.
+#   a. Leave-one-out: I hide each reference peptide (and any other copy from the same
+#      genome), search it against the rest, and check whether the best hit has the same
+#      clade, phylum and class.
+#   b. From this I take the lowest identity at which at least 95 % of names are right.
+#   c. Negative controls: shuffled peptides and ONR proteins, a related enzyme that is
+#      not NrfA.
+#   d. I store the limits in the table classification_rule.
 #
-#   a. Leave-one-out test: every peptide against all others (peptides from the same
-#      genome are also left out, so a second copy of the gene cannot give it away).
-#   b. Accuracy by % identity of the best hit -> identity thresholds for naming
-#      a read at clade, phylum and class level.
-#   c. Negative controls: shuffled peptides (same amino acids, random order) and
-#      ONR proteins (a related enzyme, octaheme nitrite reductase, not NrfA).
-#      They should get clearly lower identities than true NrfA.
-#   d. The thresholds are stored in a new table classification_rule.
-#
-# Input : database/nrfA_refdb.sqlite (tables protein, genome, amplicon_region)
-#         source/zenodo_8026657/alignments_and_HMMs.zip (ONR sequences)
-# Output: results/validation_leave_one_out.tsv, results/validation_accuracy.tsv,
-#         results/validation_negative_controls.tsv, results/figures/validation_accuracy.png,
-#         table classification_rule in the database
-#
-# Run in RStudio with the nrfA_reference_db project open:
-#   source("scripts/05_validate_refdb.R", echo = TRUE)
-# Packages (once): BiocManager::install(c("Biostrings", "pwalign")); install.packages(c("DBI", "RSQLite"))
+# Run:    source("scripts/05_validate_refdb.R", echo = TRUE)
+# Input:  database/nrfA_refdb.sqlite, source/zenodo_8026657/alignments_and_HMMs.zip
+# Output: results/validation_*.tsv, results/figures/validation_accuracy.png,
+#         table classification_rule
 
 library(DBI)
 library(Biostrings)
 
-# pairwiseAlignment() moved from Biostrings to the pwalign package in Bioconductor 3.19
+# pairwiseAlignment() is in pwalign from Bioconductor 3.19, before that in Biostrings
 aligner <- if (requireNamespace("pwalign", quietly = TRUE)) pwalign::pairwiseAlignment else Biostrings::pairwiseAlignment
 count_matches <- if (requireNamespace("pwalign", quietly = TRUE)) pwalign::nmatch else Biostrings::nmatch
 
@@ -45,10 +33,9 @@ ref <- dbGetQuery(con, "
 cat("Reference peptides:", nrow(ref), "\n")
 peptides <- AAStringSet(setNames(ref$peptide, ref$seq_id))
 
-# Search one query against a set of subjects and return the best hit.
-# Local alignment with the BLOSUM62 matrix (standard for proteins).
-# Identity = identical amino acids / length of the query, so a short partial match
-# cannot look like 100 %.
+# Best hit of one peptide: local alignment with BLOSUM62.
+# I divide the identical amino acids by the full query length, so a short partial
+# match cannot look like 100 %.
 best_hit <- function(query, subjects) {
   aln <- aligner(subjects, query, type = "local", substitutionMatrix = "BLOSUM62",
                  gapOpening = 10, gapExtension = 1)
@@ -88,8 +75,7 @@ cat("\nAccuracy (% correct) by identity of the best hit\n")
 print(acc, row.names = FALSE)
 write.table(acc, "results/validation_accuracy.tsv", sep = "\t", quote = FALSE, row.names = FALSE)
 
-# Threshold = lowest identity from which the level is right in at least 95 % of cases
-# (computed on all peptides at or above that identity, in 1 % steps).
+# Lowest identity from which at least 95 % of the names are right, in 1 % steps
 threshold <- function(correct, target = 0.95) {
   for (t in 30:100) {
     keep <- loo$identity >= t
@@ -108,20 +94,18 @@ rules$share_of_references_above <- sapply(rules$min_identity, function(t) round(
 
 # c. Negative controls -------------------------------------------------------------
 cat("\nNegative controls ...\n")
-# shuffled peptides: same amino acid composition, random order (100 of them)
+# 100 shuffled peptides: same amino acids, random order
 pick <- sample(seq_len(nrow(ref)), 100)
 shuffled <- sapply(ref$peptide[pick], function(p) paste(sample(strsplit(p, "")[[1]]), collapse = ""))
 shuf_id <- sapply(shuffled, function(p) best_hit(AAString(p), peptides)$identity)
 
-# ONR proteins: a different enzyme of the same family. Search a 65-aa window of each
-# ONR protein, taken where it aligns best to NrfA peptides (the most similar part).
+# ONR proteins: I align each full protein to all NrfA peptides and keep the best hit
 tmp <- tempfile()
 unzip("source/zenodo_8026657/alignments_and_HMMs.zip",
       files = "alignments_and_HMMs/ONR_alignment_for_HMM.fasta", exdir = tmp)
 onr <- readAAStringSet(file.path(tmp, "alignments_and_HMMs/ONR_alignment_for_HMM.fasta"))
 onr <- AAStringSet(gsub("[-.]", "", as.character(onr)))
 onr_id <- sapply(seq_along(onr), function(k) {
-  # align the full ONR protein to every NrfA peptide and keep the best identity
   aln <- aligner(peptides, onr[[k]], type = "local", substitutionMatrix = "BLOSUM62",
                  gapOpening = 10, gapExtension = 1)
   i <- which.max(score(aln))
@@ -136,7 +120,7 @@ cat("Best identity of ONR proteins:      median", round(median(onr_id), 1), " ma
 cat("True NrfA (leave-one-out):          median", median(loo$identity), " 5th percentile",
     quantile(loo$identity, 0.05), "\n")
 
-# minimum identity to call a read "NrfA" at all: above every negative control
+# lowest identity I accept as NrfA: above every negative control
 is_nrfa <- ceiling(max(neg$best_identity)) + 1
 rules <- rbind(data.frame(level = "is NrfA", min_identity = is_nrfa,
                           accuracy_above = NA,

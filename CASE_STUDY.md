@@ -1,11 +1,11 @@
 # Case study: building an nrfA reference database and using it on 144 soil samples
 
-*Karpagavalli, December 2026*
+*Ramprasadh, December 2026*
 
 ## 1. What I set out to do
 After reproducing the 16S rRNA analysis of Saghaï et al. (2025, *Soil Biology and Biochemistry* 208: 109858), I wanted to learn how a reference database for a functional gene is built, and then use it on real data. The same BioProject (PRJNA1187866) holds 144 amplicon runs of *nrfA*, the gene for the enzyme that reduces nitrite to ammonium (DNRA). DNRA keeps nitrogen in the soil, while denitrification loses it as gas, so *nrfA* is directly relevant to the paper's question about ley and cereal rotations.
 
-The paper reports *nrfA* gene copies (qPCR) and a per-sample *nrfA* Shannon diversity, but not how the *nrfA* sequences were processed or who carries the gene. So this part is not a reproduction. It is my own analysis of public data, and I describe it as such.
+The paper reports *nrfA* gene copies (qPCR) but not the *nrfA* sequencing. The authors' shared data file (Zenodo 10.5281/zenodo.14169768) also holds a Shannon diversity value for *nrfA* in each sample (`shannon_nrfA`), but I found no description of how those sequences were processed or who carries the gene. So this part is not a reproduction. It is my own analysis of public data, and I describe it as such.
 
 ## 2. What I did, step by step, and why
 
@@ -37,14 +37,14 @@ One SQLite file (about 11 MB) with nine linked tables:
 ### Processing the 144 samples
 - 13.1 million read pairs; cutadapt kept a median 98.9 % of pairs.
 - After DADA2, a median of 50,334 reads per sample (lowest 3,457) and 16,499 ASVs. 99.4 % of reads were in the correct reading frame without stop codons.
-- All reads were classified as NrfA. 99.5 % fell in the NrfA-CXXCH clade, although only 27 % of the reference proteins belong to it.
+- Nearly all ASVs were classified as NrfA; 38 of 16,499 fell below the 51 % limit. 99.5 % of reads fell in the NrfA-CXXCH clade, although only 27 % of the reference proteins belong to it.
 - A median of 43 % of reads per sample could be named to phylum with confidence. The rest have no close relative among sequenced genomes.
 
 ### Comparison with the published nrfA Shannon values
 My values do not track the published ones (r = 0.2). Site means differ in different directions (Lönnstorp 5.28 vs 4.13, Röbäcksdalen 4.78 vs 4.73, Säby 4.56 vs 4.87). The published values rise with sequencing depth (Spearman 0.61), while mine, from rarefied counts, do not. Unrarefied and amino-acid level diversity did not match better either. I think the authors processed the *nrfA* reads differently, and this is a question I am taking to them.
 
 ### Ecology
-- **Site** explains 42 % of the variation in *nrfA* community composition, **rotation** 3 % (p = 0.001) and **fertiliser** nothing measurable (p = 0.40). This is the same pattern the paper found for 16S (0.37 / 0.05 / 0.02).
+- **Site** explains 42 % of the variation in *nrfA* community composition, **rotation** 3 % (p = 0.001) and **fertiliser** nothing measurable (p = 0.40). This is the same pattern the paper found for 16S (0.37 / 0.05 / 0.02). The sites differ in sequencing depth, so I repeated the test with 3,457 reads in every sample: site 49 %, rotation still 3 % (p = 0.001; `scripts/13_equal_reads_check.R`).
 - ***nrfA* diversity is lower under ley** at all three sites, most strongly at Röbäcksdalen (Shannon 3.94 under ley vs 5.26 under cereal). Fertiliser affected diversity only at Säby.
 - **C:NO₃⁻** was related to community composition at every site (envfit r² 0.21, 0.44 and 0.38) and, at Röbäcksdalen and Lönnstorp, to lower diversity (Spearman ρ about −0.4).
 - The **nrfA:nir ratio** from qPCR rose with *nrfA* diversity at Röbäcksdalen (ρ = 0.49) but not at the other sites.
@@ -54,7 +54,7 @@ My values do not track the published ones (r = 0.2). Site means differ in differ
 - The primers miss part of the known diversity: only 933 of 1,150 references carry both primer sites, and coverage is low for Nitrospirota, Desulfobacterota_F and Campylobacterota.
 - Below 87 % identity I can name the clade but not the phylum. More than half of the reads stay unnamed at phylum level.
 - The reference set comes from sequenced genomes, which under-represent soil bacteria.
-- The published `shannon_nrfA` could not be matched, so I cannot say my diversity values are comparable with the paper's.
+- The published `shannon_nrfA` could not be matched, so I cannot say my diversity values are comparable with the authors'.
 
 ## 6. What I learned
 - How to design a small relational database for sequences, taxonomy and sample results, and query it from R.
