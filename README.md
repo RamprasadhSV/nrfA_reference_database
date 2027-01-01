@@ -6,7 +6,7 @@ In one sentence: I built and validated a small nrfA reference database from the 
 
 What I did with it, the results and my interpretation are in [CASE_STUDY.md](CASE_STUDY.md).
 
-**Web page:** https://ramprasadhsv.github.io/nrfA_reference_db/. There you can browse the proteins and identify your own *nrfA* sequence.
+**Web page:** https://ramprasadhsv.github.io/nrfA_reference_database/. There you can browse the proteins and identify your own *nrfA* sequence.
 
 ## Why I built this
 In my earlier project I reproduced the 16S rRNA analysis of Saghaï et al. (2025). For 16S I could use SILVA, but SILVA only contains rRNA genes. The same BioProject also has 144 amplicon runs of *nrfA*, the gene for the enzyme that reduces nitrite to ammonium (DNRA, which keeps nitrogen in the soil). To find out which organisms these *nrfA* reads come from, I needed a reference set of *nrfA* genes from organisms whose identity is known. I built that reference myself, at a small scale, so that I understand each part of it.
